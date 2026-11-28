@@ -1,0 +1,93 @@
+name: Build Extension, Auto-Tag & Release
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "extension/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "release"
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (with full tag history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate extension manifest & scripts
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'))"
+          for f in $(find extension -name '*.js'); do
+            node --check "$f"
+          done
+          echo "All extension files validated."
+
+      - name: Compute next release version & tag
+        id: ver
+        run: |
+          python3 - << 'PY'
+          import json, os, re, subprocess
+          manifest = json.load(open("extension/manifest.json", encoding="utf-8"))
+          base_ver = manifest["version"]
+          tags = subprocess.check_output(["git", "tag", "--list", "v*"]).decode().splitlines()
+          semver = []
+          for t in tags:
+              m = re.match(r"^v(\d+)\.(\d+)\.(\d+)$", t.strip())
+              if m:
+                  semver.append(tuple(map(int, m.groups())))
+          if not semver:
+              next_ver = base_ver
+          else:
+              latest = max(semver)
+              base_tuple = tuple(map(int, base_ver.split(".")))
+              if base_tuple > latest:
+                  next_ver = base_ver
+              else:
+                  next_ver = f"{latest[0]}.{latest[1]}.{latest[2] + 1}"
+          tag = f"v{next_ver}"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"version={next_ver}\n")
+              fh.write(f"tag={tag}\n")
+          print("Computed release tag:", tag)
+          PY
+
+      - name: Package OryvexFlow extension archive & SHA256SUMS
+        run: |
+          mkdir -p dist
+          python3 - << 'PY'
+          import json
+          p = "extension/manifest.json"
+          m = json.load(open(p, encoding="utf-8"))
+          m["version"] = "${{ steps.ver.outputs.version }}"
+          json.dump(m, open(p, "w", encoding="utf-8"), indent=2)
+          PY
+          (cd extension && zip -r "../dist/OryvexFlow-${{ steps.ver.outputs.tag }}.zip" .)
+          (cd dist && sha256sum "OryvexFlow-${{ steps.ver.outputs.tag }}.zip" > SHA256SUMS.txt)
+          ls -lh dist/
+
+      - name: Create and push Git tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ steps.ver.outputs.tag }}" -m "Release ${{ steps.ver.outputs.tag }}"
+          git push origin "${{ steps.ver.outputs.tag }}"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: "Oryvex Flow ${{ steps.ver.outputs.tag }}"
+          generate_release_notes: true
+          files: |
+            dist/OryvexFlow-${{ steps.ver.outputs.tag }}.zip
+            dist/SHA256SUMS.txt

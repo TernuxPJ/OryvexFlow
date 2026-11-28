@@ -1,0 +1,79 @@
+/* Oryvex Flow · VexoStream v25 GitHub Pages Landing */
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 50; height: 64px;
+  background: rgba(4, 6, 10, .86); backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none !important; font-weight: 600; font-size: 16px; letter-spacing: -.025em; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 6px 16px -6px var(--glow); }
+.brand span b { color: var(--blue); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--blue); color: #fff !important; font-weight: 600; font-size: 14px;
+  text-decoration: none !important; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 18px -10px var(--glow);
+  transition: background-color .18s ease, box-shadow .25s ease, transform .25s var(--pop);
+}
+.btn:hover { background: var(--blue-hover); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 10px 26px -10px var(--glow); }
+.btn:active { transform: scale(.96); }
+.btn.quiet { background: var(--panel); border-color: var(--line); color: var(--text) !important; box-shadow: none; font-weight: 500; }
+.btn.quiet:hover { background: var(--well); border-color: var(--ring-strong); }
+.btn.lg { height: 46px; padding: 0 24px; font-size: 15px; }
+
+main { flex: 1; }
+.hero { padding: clamp(56px, 9vw, 96px) 0 48px; text-align: center; }
+.pill-badge {
+  display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
+  box-shadow: inset 0 1px 0 var(--ring); color: var(--text-2); font-size: 12.5px; font-weight: 500;
+  margin-bottom: 20px; animation: itemIn .6s var(--ease-out) backwards;
+}
+.pill-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(81, 198, 114, .18); }
+.hero h1 {
+  margin: 0 auto 14px; max-width: 16ch; font-size: clamp(36px, 6vw, 60px); font-weight: 600;
+  letter-spacing: -.04em; line-height: 1.03; text-wrap: balance;
+  animation: itemIn .7s var(--ease-out) 50ms backwards;
+}
+.hero h1 span { color: var(--blue); }
+.hero p {
+  margin: 0 auto 28px; max-width: 54ch; color: var(--text-2); font-size: clamp(15px, 2vw, 17px);
+  animation: itemIn .75s var(--ease-out) 100ms backwards;
+}
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; animation: itemIn .8s var(--ease-out) 140ms backwards; }
+.release-meta { margin-top: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0 48px; }
+.card {
+  padding: 24px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--ring);
+  transition: border-color .2s ease;
+}
+.card:hover { border-color: var(--ring-strong); }
+.card-kicker { font-family: var(--font-mono); font-size: 11px; color: var(--blue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.card h2 { margin: 0 0 8px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.card p { margin: 0; color: var(--text-2); font-size: 14px; }
+
+.install { padding: 28px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--ring); margin-bottom: 64px; }
+.install h2 { margin: 0 0 16px; font-size: 20px; font-weight: 600; letter-spacing: -.025em; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.steps li { padding: 16px; border-radius: 14px; background: var(--well); border: 1px solid var(--line); }
+.steps b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgba(55, 142, 255, .15); color: var(--blue); font-family: var(--font-mono); font-size: 12px; margin-bottom: 10px; }
+.steps h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.steps p { margin: 0; font-size: 13.5px; color: var(--text-2); }
+
+footer { border-top: 1px solid var(--line); padding: 20px 0; font-size: 13px; color: var(--text-3); }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.foot-in strong { color: var(--text-2); }
+
+@media (max-width: 780px) {
+  .grid, .steps { grid-template-columns: 1fr; }
+  .wrap { padding: 0 16px; }
+  .install { padding: 20px; }
+}

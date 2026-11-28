@@ -1,0 +1,43 @@
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../fonts/GeistMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../fonts/GeistMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg: #04060a;
+  --panel: #0b0d13;
+  --well: #12151c;
+  --well-2: #1c1f27;
+  --line: #20232a;
+  --text: #f4f5f8;
+  --text-2: #abaeb6;
+  --text-3: #777a83;
+  --blue: #378eff;
+  --blue-hover: #4ca1ff;
+  --link: #60b0ff;
+  --green: #51c672;
+  --ring: rgba(255, 255, 255, .07);
+  --ring-strong: rgba(255, 255, 255, .14);
+  --glow: rgba(55, 142, 255, .42);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --pop: cubic-bezier(.34, 1.45, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+::selection { background: rgba(55, 142, 255, .32); color: #fff; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-sans); font-size: 15px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code { font-family: var(--font-mono); font-size: .88em; padding: 2px 7px; border-radius: 6px; background: var(--well); border: 1px solid var(--line); color: var(--link); }
+@keyframes itemIn { from { opacity: 0; filter: blur(6px); transform: scale(.97); } to { opacity: 1; filter: none; transform: none; } }

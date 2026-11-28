@@ -1,0 +1,53 @@
+'use strict';
+
+const I18n = (() => {
+  const messages = {
+    subtitle: 'Local Google Flow Access',
+    checking: 'Checking…',
+    reading: 'Reading extension status…',
+    toggle: 'Toggle Oryvex Flow',
+    enabled: 'Active',
+    disabled: 'Disabled',
+    off: 'While disabled, Google Flow may display an unsupported-country notice.',
+    idle: 'Open a Google Flow tab to apply the availability patch.',
+    applied: 'Regional availability unlocked on this tab.',
+    armed: 'Armed and waiting for Google Flow to load.',
+    preparing: 'Initializing…',
+    outdated: 'Flow response format changed. Reload the tab to retry.',
+    reload: 'Reload this tab to activate the patch.',
+    reloaded: 'Your open Google Flow tabs were reloaded.',
+    unregistered: 'Content script registration is inactive. Click Repair below.',
+    blocked: 'This tab is showing Flow’s unsupported-country page.',
+    stateError: 'Could not read extension status.',
+    saveError: 'Could not save setting.',
+    unusualActivity: 'Flow reported unusual activity. Wait a few minutes before retrying.',
+    fixOutdated: 'Reload Flow',
+    fixUnregistered: 'Repair Registration',
+    fixReload: 'Reload This Tab',
+    fixBlocked: 'Reload Flow',
+    openFlow: 'Open Google Flow',
+    moreServices: 'Other Google AI Apps',
+    chipUnlocked: 'Unlocked',
+    chipDirect: 'Direct',
+    site_flow: 'AI studio for generating videos and images.',
+    site_gemini: 'Google’s AI assistant for chat, writing, and research.',
+    site_notebook: 'Research notebooks grounded in your own sources.',
+    site_music: 'Create songs and audio tracks with AI.',
+    siteNote_music: 'Host-level network blocks are outside the extension’s scope.',
+    siteNoteShort_music: 'May require direct access.',
+    site_studio: 'Test Gemini models and build with the API.',
+    site_stitch: 'Design web and app interfaces from prompts.',
+    site_pomelli: 'Generate on-brand marketing assets.',
+    siteShort_gemini: 'AI chat, writing, and research.',
+    siteShort_notebook: 'Source-grounded notebooks.',
+    siteShort_music: 'AI music generation.',
+    siteShort_studio: 'Gemini models & API.',
+    siteShort_stitch: 'Prompt-to-UI design.',
+    siteShort_pomelli: 'Brand marketing studio.',
+  };
+
+  return {
+    t: (key) => messages[key] ?? key,
+    ready: Promise.resolve(),
+  };
+})();

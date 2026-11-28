@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none';">
+<title>Oryvex Flow</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body data-tone="wait">
+<div class="stack">
+  <header class="masthead">
+    <img class="masthead-mark" src="../icons/icon-48.png" alt="Oryvex Flow" width="36" height="36">
+    <div class="masthead-names">
+      <h1 class="masthead-name">Oryvex <span>Flow</span></h1>
+      <p class="masthead-sub">Local Google Flow Access</p>
+    </div>
+    <span class="ver-pill">v1.0.0</span>
+  </header>
+
+  <main class="gate">
+    <div class="gate-head">
+      <div class="gate-title-wrap">
+        <span class="status-dot" aria-hidden="true"></span>
+        <p id="headline" class="gate-state">Checking…</p>
+      </div>
+      <button id="switch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Toggle Oryvex Flow" disabled>
+        <span class="switch-thumb"></span>
+      </button>
+    </div>
+    <p id="detail" class="gate-detail" role="status">Reading extension status…</p>
+    <button id="fix" class="fix" type="button" hidden></button>
+  </main>
+
+  <section id="unusual" class="notice" hidden>
+    <h2>If Flow says “unusual activity”</h2>
+    <ol>
+      <li>Wait two or three minutes before retrying.</li>
+      <li>Try without an extra VPN or proxy — Oryvex Flow runs locally.</li>
+      <li>Reload the tab once the cooldown clears.</li>
+    </ol>
+  </section>
+
+  <button id="open-flow" class="action-primary" type="button">Open Google Flow</button>
+
+  <details id="more" class="more">
+    <summary><span>Other Google AI Apps</span><span class="more-count" aria-hidden="true">6</span></summary>
+    <ul id="services" class="service-list"></ul>
+  </details>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <footer class="foot">
+    <span><strong>Oryvex Flow</strong></span>
+    <span>100% Local · Offline</span>
+  </footer>
+</div>
+
+<script src="../shared/i18n.js"></script>
+<script src="../shared/sites.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
