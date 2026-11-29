@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TernuxPJ/OryvexFlow/main/docs/icon.png" alt="Oryvex Flow Logo" width="120" />
+  <img src="docs/assets/icon-128.png" alt="Oryvex Flow Logo" width="128" />
 </p>
 
 <h1 align="center">Oryvex Flow</h1>
