@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/icon-128.png" alt="Oryvex Flow Logo" width="128" />
+  <img src="extension/icons/icon-128.png" alt="Oryvex Flow Logo" width="128" />
 </p>
 
 <h1 align="center">Oryvex Flow</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Manifest-Chrome%20MV3-378eff?style=for-the-badge&labelColor=0b0d13" alt="Manifest" /> <img src="https://img.shields.io/badge/Theme-VexoStream%20v25-51c672?style=for-the-badge&labelColor=0b0d13" alt="Theme" /> <img src="https://img.shields.io/badge/License-MIT-f5ae39?style=for-the-badge&labelColor=0b0d13" alt="License" />
+  <img src="https://img.shields.io/badge/Manifest-Chrome%20MV3-378eff?style=for-the-badge&labelColor=0b0d13" alt="Manifest" /> <img src="https://img.shields.io/badge/License-MIT-f5ae39?style=for-the-badge&labelColor=0b0d13" alt="License" />
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 Oryvex Flow provides a focused, zero-clutter browser extension experience for managing local Google Flow access. Designed from the ground up with privacy and speed in mind, it contains zero third-party telemetry, zero external font CDNs, and zero unnecessary background scripts.
 
-Its popup interface and companion GitHub Pages portal share the signature VexoStream v25 dark palette with locally bundled Geist and Geist Mono typography.
+Its popup interface and companion GitHub Pages portal share a clean obsidian dark palette with locally bundled Geist and Geist Mono typography.
 
 ## Core Features
 
