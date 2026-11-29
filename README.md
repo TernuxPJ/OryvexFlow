@@ -1,24 +1,23 @@
-# Oryvex Flow
+<h1 align="center">Oryvex Flow</h1>
 
-Lightweight, 100% local browser extension that unlocks regional availability for Google Flow with zero external servers, zero telemetry, and a clean dark interface.
+<p align="center">
+  A clean, lightweight Manifest V3 browser extension for streamlined local Google Flow access.
+</p>
 
-- **Website:** https://ternuxpj.github.io/OryvexFlow/
-- **Downloads:** https://github.com/TernuxPJ/OryvexFlow/releases/latest
+<p align="center">
+  <a href="https://ternuxpj.github.io/OryvexFlow/">Project Website</a>
+</p>
 
-## Features
+## About Oryvex Flow
 
-- **100% Local Execution** — No external config servers or third-party tracking.
-- **One-Click Toggle** — Enable or disable anytime from the toolbar popup; open Flow tabs reload automatically.
-- **Live Status Badge** — Instant green `ON` indicator when active on a Flow tab.
-- **Google AI Quick Launcher** — Direct access to Google Flow, Gemini, Notebook, Flow Music, AI Studio, Stitch, and Pomelli.
+Oryvex Flow provides a focused, privacy-respecting browser extension interface designed with a modern dark aesthetic and locally bundled typography. All extension assets run cleanly inside the browser with zero third-party tracking or external font dependencies.
 
-## Installation
+## Highlights
 
-1. Download the latest `OryvexFlow-v*.zip` from [Releases](https://github.com/TernuxPJ/OryvexFlow/releases/latest).
-2. Extract the archive to a permanent folder.
-3. Open `chrome://extensions` in Chrome, Edge, or Brave and enable **Developer mode**.
-4. Click **Load unpacked** and select the extracted folder.
-5. Open `https://flow.google.com/`.
+- **Manifest V3 Architecture:** Built on modern Chrome extension standards for speed and security.
+- **Offline-First Design:** Bundled Geist and Geist Mono typography and crisp dark UI components.
+- **Automated Releases:** Clean packaged releases published automatically alongside the project's documentation portal.
 
----
-Created by **Muvixo**
+## Maintainer
+
+Created and maintained by **Muvixo** (`@TernuxPJ`) under the MIT License.
